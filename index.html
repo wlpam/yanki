@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f5f1" />
+  <meta name="description" content="Yankı — arkadaşlarınla aynı sohbette buluş." />
+  <title>Yankı — Arkadaşlarınla buluş</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row"><a class="brand" href="/" aria-label="Yankı ana sayfa"><span class="brand-mark">y</span><span>yankı</span></a><button class="icon-btn new-chat" id="newChat" aria-label="Yeni grup oluştur">＋</button></div>
+      <button class="profile-card profile-button" id="profileButton" aria-label="Profil adını değiştir"><div class="avatar me-avatar" id="profileInitials">?</div><div class="profile-copy"><strong id="profileName">Adını belirle</strong><span>Profilini düzenle</span></div><span class="profile-edit">✎</span></button>
+      <div class="section-head"><span>SOHBETLER</span><span class="muted-count" id="chatCount">00</span></div>
+      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Sohbetlerde ara" autocomplete="off"></label>
+      <div class="filter-row"><button class="filter active" data-filter="all">Tümü</button><button class="filter" data-filter="unread">Okunmamış</button></div>
+      <div class="chat-list" id="chatList" aria-label="Sohbetler"></div>
+      <div class="sidebar-bottom"><div class="encryption"><span class="lock">↗</span><div><strong>Davet bağlantısıyla katıl</strong><span>Arkadaşların tek dokunuşla gelir.</span></div><button class="join-link" id="joinButton">Katıl</button></div><div class="sidebar-foot"><span>Yankı · birlikte daha güzel</span><span>Özel sohbet bağlantıları</span></div></div>
+    </aside>
+    <section class="conversation" id="conversation">
+      <div class="empty-state" id="emptyState"><div class="empty-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><div class="art-bubble">•••</div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span></div><span class="eyebrow">ARKADAŞLARIN BURADA</span><h1>Birlikte sohbete başlayın.</h1><p>Bir grup kur, bağlantıyı paylaş.<br>Herkes katılsın; sohbet kaldığı yerden sürsün.</p><div class="empty-actions"><button class="primary-btn" id="emptyNewChat">＋&nbsp; Grup oluştur</button><button class="secondary-btn" id="showJoinFromEmpty">Davet koduyla katıl</button></div><span class="shortcut-note">Sohbetler bu sunucuda saklanır, cihaz değiştirince kaybolmaz.</span></div>
+      <div class="active-chat hidden" id="activeChat">
+        <header class="chat-header"><button class="icon-btn back-btn" id="backBtn" aria-label="Sohbet listesine dön">‹</button><div class="avatar header-avatar" id="headerAvatar"></div><div class="header-info"><strong id="headerName"></strong><span id="headerStatus"></span></div><div class="header-actions"><button class="icon-btn share-button" id="shareRoom" aria-label="Davet bağlantısını paylaş" title="Davet bağlantısını paylaş">↗</button></div></header>
+        <div class="messages" id="messages"></div>
+        <form class="composer" id="messageForm"><span class="composer-spark">✳</span><input id="messageInput" placeholder="Bir mesaj yaz..." autocomplete="off" aria-label="Mesaj yaz" maxlength="2000"><button class="send-btn" id="sendButton" type="submit" aria-label="Gönder"><span>Gönder</span><span class="send-arrow">↗</span></button></form>
+        <div class="composer-foot"><span>Enter ile gönder</span><span><i></i> Bu sohbetin üyeleriyle paylaşılır</span></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="nameDialog" class="modal"><form id="nameForm" class="modal-card"><span class="modal-kicker">YANKI'YA HOŞ GELDİN</span><h2>Arkadaşların seni nasıl tanısın?</h2><p>Bir görünen ad seç. Arkadaşların mesajlarında bu adı görecek.</p><label class="field-label" for="displayName">Görünen ad</label><input class="modal-input" id="displayName" maxlength="32" required placeholder="Örn. Deniz" autocomplete="nickname"><button class="primary-btn modal-submit" type="submit">Devam et&nbsp; ↗</button></form></dialog>
+  <dialog id="roomDialog" class="modal"><div class="modal-card"><button type="button" class="modal-close" onclick="document.querySelector('#roomDialog').close()" aria-label="Kapat">×</button><span class="modal-kicker">SOHBETLERİNİZ</span><h2 id="roomDialogTitle">Yeni grup sohbeti</h2><div id="createPane"><p>Arkadaşların davet bağlantısıyla sohbete katılabilir.</p><form id="createRoomForm"><label class="field-label" for="roomName">Grup adı</label><input class="modal-input" id="roomName" maxlength="50" required placeholder="Örn. Hafta sonu ekibi"><button class="primary-btn modal-submit" type="submit">Grubu oluştur&nbsp; ↗</button></form><button class="modal-switch" id="showJoinFromCreate">Davet kodun mu var? Katıl</button></div><div id="joinPane" class="hidden"><p>Arkadaşının gönderdiği davet kodunu veya bağlantıdaki kodu gir.</p><form id="joinRoomForm"><label class="field-label" for="inviteCode">Davet kodu</label><input class="modal-input" id="inviteCode" maxlength="64" required placeholder="Örn. ab12cd34ef"><button class="primary-btn modal-submit" type="submit">Sohbete katıl&nbsp; ↗</button></form><button class="modal-switch" id="showCreateFromJoin">Yeni grup oluştur</button></div></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
